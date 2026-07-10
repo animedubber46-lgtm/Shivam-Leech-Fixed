@@ -1,0 +1,15 @@
+do the status like this - ┌──────────────────┐      ◈ SHIVAM 𝐁ᴏᴛ 𝐔ᴘᴅᴀᴛᴇs (https://t.me/Shivam_bot_update
+
+  ➥  𝗢𝗯𝗷𝗲𝗰𝘁   ﹕ Obsession 2025.mkv
+
+  ⌽  𝗣𝗿𝗼𝗴𝗿𝗲𝘀𝘀 ﹕ 79.66%           ⌽   ┕─ [ ▰▰▰▰▰▰▰▱▱▱ ] ─┙   ⊶  ꜱᴛᴀᴛᴜꜱ    ﹕ Splitting   ⊶  ꜱᴘʟɪᴛ    ﹕ 1.95GB   ⊶  ᴅᴀᴛᴀ      ﹕ 18.54GB / 23.28GB (⏳ 2m 8s)   ⊶  ᴠᴇʟᴏᴄɪᴛʏ  ﹕ 37.72MB/s   ⊶  ᴍᴏᴅᴇ      ﹕ PyroMulti v2.2.11 ╼─────────────────────────────────────╾   👤  𝗜𝗱𝗲𝗻𝘁𝗶𝘁𝘆 ﹕ Ablaze (https://t.me/Ablaze07) | ID: 1693137068 ⊘ 𝗔𝗰𝘁𝗶𝗼𝗻 ﹕ /cancel5 42772fbf476cb668 ╼─────────────────────────────────────╾
+
+  ➥  𝗢𝗯𝗷𝗲𝗰𝘁   ﹕ [BDrip] Darling in the FranXX S01 [7³ACG]
+
+  ⌽  𝗣𝗿𝗼𝗴𝗿𝗲𝘀𝘀 ﹕ 13.58%           ⌽   ┕─ [ ▰▱▱▱▱▱▱▱▱▱ ] ─┙   ⊶  ꜱᴛᴀᴛᴜꜱ    ﹕ Downloading   ⊶  ᴅᴀᴛᴀ      ﹕ 2.78 GiB / 20.49 GiB (⏳ 1h30m55s)   ⊶  ᴠᴇʟᴏᴄɪᴛʏ  ﹕ 3.32 MiB/s   ⊶  ᴍᴏᴅᴇ      ﹕ PyroMulti v2.2.11   ⊶  ꜱ/ʟ       ﹕ 4/31 ╼─────────────────────────────────────╾   👤  𝗜𝗱𝗲𝗻𝘁𝗶𝘁𝘆 ﹕ Shivam (https://t.me/Shivam_Anime) | ID: 8619042056 ⊘ 𝗔𝗰𝘁𝗶𝗼𝗻 ﹕ /cancel5 6d2270497d8c7fd2 ╼─────────────────────────────────────╾
+
+  ➥  𝗢𝗯𝗷𝗲𝗰𝘁   ﹕ DEATH STRANDING 2 - ON THE BEACH (2025-2026)
+
+  ⌽  𝗣𝗿𝗼𝗴𝗿𝗲𝘀𝘀 ﹕ 2.01%           ⌽   ┕─ [ ▱▱▱▱▱▱▱▱▱▱ ] ─┙   ⊶  ꜱᴛᴀᴛᴜꜱ    ﹕ Downloading   ⊶  ᴅᴀᴛᴀ      ﹕ 2.49 GiB / 123.82 GiB (⏳ 20h1m17s)   ⊶  ᴠᴇʟᴏᴄɪᴛʏ  ﹕ 1.72 MiB/s   ⊶  ᴍᴏᴅᴇ      ﹕ PyroMulti v2.2.11   ⊶  ꜱ/ʟ       ﹕ 3/39 ╼─────────────────────────────────────╾   👤  𝗜𝗱𝗲𝗻𝘁𝗶𝘁𝘆 ﹕ abod (https://t.me/Abed001) | ID: 849372008 ⊘ 𝗔𝗰𝘁𝗶𝗼𝗻 ﹕ /cancel5 eed218fb0c078e82 ╼─────────────────────────────────────╾
+
+  ≡  𝗦𝗧𝗔𝗧𝗦﹕≡ 𝗦𝗬𝗦﹕𝖢: 14.8% | 𝖥: 111.72GB 𝖱: 27.0% | 𝖴𝗉: 16m 36s   ≡  𝗡𝗘𝗧   ﹕ ↓ 5.04MB/s | ↑ 0B/s ╼────────────────────────────────────╾ and fix error this code is suspending in heroku and this suspension is for docker fix this problem i have run it into heroku just do and also create a google colab in readme.md and users from thier also deploy bot just give heroku email and api the app name just like this - https://colab.research.google.com/github/AeonOrg/Aeon-MLTB/blob/deploy_main/Deploy_to_Heroku.ipynb do run bot just fix all errors

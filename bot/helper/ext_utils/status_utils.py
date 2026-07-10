@@ -198,13 +198,10 @@ def speed_string_to_bytes(size_text: str):
 def get_progress_bar_string(pct):
     pct = float(str(pct).strip("%"))
     p = min(max(pct, 0), 100)
-    cFull = int(p // 8)
-    cPart = int(p % 8 - 1)
-    p_str = "■" * cFull
-    if cPart >= 0:
-        p_str += ["▤", "▥", "▦", "▧", "▨", "▩", "■"][cPart]
-    p_str += "□" * (12 - cFull)
-    return f"[{p_str}]"
+    cFull = int(p // 10)
+    p_str = "▰" * cFull
+    p_str += "▱" * (10 - cFull)
+    return f"[ {p_str} ]"
 
 
 async def get_readable_message(sid, is_user, page_no=1, status="All", page_step=1):
@@ -224,6 +221,16 @@ async def get_readable_message(sid, is_user, page_no=1, status="All", page_step=
         status_dict[sid]["page_no"] = page_no
     start_position = (page_no - 1) * STATUS_LIMIT
 
+    from ..telegram_helper.bot_commands import BotCommands
+    from ...core.tg_client import TgClient
+
+    SEP = "╼─────────────────────────────────────╾"
+    bname = TgClient.BNAME or "WZML-X"
+
+    if tasks_no:
+        msg += "┌──────────────────┐\n"
+        msg += f"   ◈ {bname} 𝐁ᴏᴛ 𝐔ᴘᴅᴀᴛᴇs (https://t.me/{bname})\n\n"
+
     for index, task in enumerate(
         tasks[start_position : STATUS_LIMIT + start_position], start=1
     ):
@@ -233,55 +240,46 @@ async def get_readable_message(sid, is_user, page_no=1, status="All", page_step=
             tstatus = await task.status()
         else:
             tstatus = task.status()
-        msg += f"<b>{index + start_position}.</b> "
-        msg += f"<b><i>{escape(f'{task.name()}')}</i></b>"
-        if task.listener.subname:
-            msg += f"\n┖ <b>Sub Name</b> → <i>{task.listener.subname}</i>"
         elapsed = time() - task.listener.message.date.timestamp()
+        name = escape(f"{task.name()}")
+        if task.listener.subname:
+            name += f" ({task.listener.subname})"
 
-        msg += f"\n\n<b>Task By {task.listener.message.from_user.mention(style='html')} </b> ( #ID{task.listener.message.from_user.id} )"
-        if task.listener.is_super_chat:
-            msg += f" <i>[<a href='{task.listener.message.link}'>Link</a>]</i>"
+        msg += f"  ➥  𝗢𝗯𝗷𝗲𝗰𝘁   ﹕ {name}\n\n"
 
         if (
             tstatus not in [MirrorStatus.STATUS_SEED, MirrorStatus.STATUS_QUEUEUP]
             and task.listener.progress
         ):
             progress = task.progress()
-            msg += f"\n┟ {get_progress_bar_string(progress)} <i>{progress}</i>"
+            msg += f"  ⌽  𝗣𝗿𝗼𝗴𝗿𝗲𝘀𝘀 ﹕ {progress}           ⌽\n"
+            msg += f"  ┕─ {get_progress_bar_string(progress)} ─┙\n"
             if task.listener.subname:
-                subsize = f" / {get_readable_file_size(task.listener.subsize)}"
                 ac = len(task.listener.files_to_proceed)
-                count = f"( {task.listener.proceed_count} / {ac or '?'} )"
+                count = f" ( {task.listener.proceed_count} / {ac or '?'} )"
             else:
-                subsize = ""
                 count = ""
-            msg += f"\n┠ <b>Processed</b> → <i>{task.processed_bytes()}{subsize} of {task.size()}</i>"
-            if count:
-                msg += f"\n┠ <b>Count:</b> → <b>{count}</b>"
-            msg += f"\n┠ <b>Status</b> → <b>{tstatus}</b>"
-            msg += f"\n┠ <b>Speed</b> → <i>{task.speed()}</i>"
-            msg += f"\n┠ <b>Time</b> → <i>{task.eta()} of {get_readable_time(elapsed + get_raw_time(task.eta()))} ( {get_readable_time(elapsed)} )</i>"
+            msg += f"  ⊶  ꜱᴛᴀᴛᴜꜱ    ﹕ {tstatus}{count}\n"
+            msg += f"  ⊶  ᴅᴀᴛᴀ      ﹕ {task.processed_bytes()} / {task.size()} (⏳ {task.eta()})\n"
+            msg += f"  ⊶  ᴠᴇʟᴏᴄɪᴛʏ  ﹕ {task.speed()}\n"
+            msg += f"  ⊶  ᴍᴏᴅᴇ      ﹕ {task.engine}\n"
             if tstatus == MirrorStatus.STATUS_DOWNLOAD and (
                 task.listener.is_torrent or task.listener.is_qbit
             ):
                 try:
-                    msg += f"\n┠ <b>Seeders</b> → {task.seeders_num()} | <b>Leechers</b> → {task.leechers_num()}"
+                    msg += f"  ⊶  ꜱ/ʟ       ﹕ {task.seeders_num()}/{task.leechers_num()}\n"
                 except Exception:
                     pass
-            # TODO: Add Connected Peers
         elif tstatus == MirrorStatus.STATUS_SEED:
-            msg += f"\n┠ <b>Size</b> → <i>{task.size()}</i> | <b>Uploaded</b>  → <i>{task.uploaded_bytes()}</i>"
-            msg += f"\n┠ <b>Status</b> → <b>{tstatus}</b>"
-            msg += f"\n┠ <b>Speed</b> → <i>{task.seed_speed()}</i>"
-            msg += f"\n┠ <b>Ratio</b> → <i>{task.ratio()}</i>"
-            msg += f"\n┠ <b>Time</b> → <i>{task.seeding_time()}</i> | <b>Elapsed</b> → <i>{get_readable_time(elapsed)}</i>"
+            msg += f"  ⊶  ꜱᴛᴀᴛᴜꜱ    ﹕ {tstatus}\n"
+            msg += f"  ⊶  ᴅᴀᴛᴀ      ﹕ {task.size()} | Uploaded: {task.uploaded_bytes()}\n"
+            msg += f"  ⊶  ᴠᴇʟᴏᴄɪᴛʏ  ﹕ {task.seed_speed()}\n"
+            msg += f"  ⊶  ʀᴀᴛɪᴏ     ﹕ {task.ratio()}\n"
+            msg += f"  ⊶  ᴍᴏᴅᴇ      ﹕ {task.engine}\n"
         else:
-            msg += f"\n┠ <b>Size</b> → <i>{task.size()}</i>"
-        msg += f"\n┠ <b>Engine</b> → <i>{task.engine}</i>"
-        msg += f"\n┠ <b>In Mode</b> → <i>{task.listener.mode[0]}</i>"
-        msg += f"\n┠ <b>Out Mode</b> → <i>{task.listener.mode[1]}</i>"
-        from ..telegram_helper.bot_commands import BotCommands
+            msg += f"  ⊶  ꜱᴛᴀᴛᴜꜱ    ﹕ {tstatus}\n"
+            msg += f"  ⊶  ᴅᴀᴛᴀ      ﹕ {task.size()}\n"
+            msg += f"  ⊶  ᴍᴏᴅᴇ      ﹕ {task.engine}\n"
 
         if tstatus in [
             MirrorStatus.STATUS_DOWNLOAD,
@@ -293,9 +291,21 @@ async def get_readable_message(sid, is_user, page_no=1, status="All", page_step=
                 or task.listener.is_qbit
                 or task.listener.is_nzb
             ):
-                msg += f"\n┠ <b>Select</b> → /{BotCommands.SelectCommand[1]}_{task.gid()[:8]}"
+                msg += f"  ⊶  sᴇʟᴇᴄᴛ   ﹕ /{BotCommands.SelectCommand[1]}_{task.gid()[:8]}\n"
 
-        msg += f"\n<b>┖ Stop</b> → <i>/{BotCommands.CancelTaskCommand[1]}_{task.gid()[:8]}</i>\n\n"
+        msg += f"{SEP}\n"
+        mention = task.listener.message.from_user.mention(style="html")
+        uid = task.listener.message.from_user.id
+        link = (
+            f" <i>[<a href='{task.listener.message.link}'>Link</a>]</i>"
+            if task.listener.is_super_chat
+            else ""
+        )
+        msg += (
+            f"  👤  𝗜𝗱𝗲𝗻𝘁𝗶𝘁𝘆 ﹕ {mention}{link} | ID: {uid} "
+            f"⊘ 𝗔𝗰𝘁𝗶𝗼𝗻 ﹕ /{BotCommands.CancelTaskCommand[1]}_{task.gid()[:8]}\n"
+        )
+        msg += f"{SEP}\n\n"
 
     if len(msg) == 0:
         if status == "All":
@@ -303,7 +313,6 @@ async def get_readable_message(sid, is_user, page_no=1, status="All", page_step=
         else:
             msg = f"No Active {status} Tasks!\n\n"
 
-    msg += "⌬ <b><u>Bot Stats</u></b>"
     buttons = ButtonMaker()
     if not is_user:
         buttons.data_button(
@@ -327,6 +336,11 @@ async def get_readable_message(sid, is_user, page_no=1, status="All", page_step=
         "♻️ Refresh", f"status {sid} ref", position="header", style=ButtonStyle.PRIMARY
     )
     button = buttons.build_menu(8)
-    msg += f"\n┟ <b>CPU</b> → {cpu_percent()}% | <b>F</b> → {get_readable_file_size(disk_usage(DOWNLOAD_DIR).free)} [{round(100 - disk_usage(DOWNLOAD_DIR).percent, 1)}%]"
-    msg += f"\n┖ <b>RAM</b> → {virtual_memory().percent}% | <b>UP</b> → {get_readable_time(time() - bot_start_time)}"
+    free = get_readable_file_size(disk_usage(DOWNLOAD_DIR).free)
+    disk_pct = round(100 - disk_usage(DOWNLOAD_DIR).percent, 1)
+    msg += (
+        f"\n  ≡  𝗦𝗧𝗔𝗧𝗦﹕≡ 𝗦𝗬𝗦﹕𝖢: {cpu_percent()}% | 𝖥: {free} 𝖱: {disk_pct}%"
+        f"\n  | 𝖴𝗉: {get_readable_time(time() - bot_start_time)}"
+        f"\n  ≡  𝗥𝗔𝗠   ﹕ {virtual_memory().percent}%"
+    )
     return msg, button

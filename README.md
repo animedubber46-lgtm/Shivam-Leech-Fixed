@@ -161,6 +161,23 @@ Deploy with Docker and provide the required configuration values. The container 
 </details>
 
 <details>
+   <summary>Heroku (via Google Colab)</summary>
+
+   No local setup needed — this notebook creates (or reuses) your Heroku app on the `container` stack, sets your bot's config vars, and pushes this repo to it for you. You only need your **Heroku account email** and **Heroku API key** (find it at [dashboard.heroku.com/account](https://dashboard.heroku.com/account)) plus the **app name** you want.
+
+   [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/SilentDemonSD/WZML-X/blob/main/Deploy_to_Heroku.ipynb)
+
+   1. Open the notebook above.
+   2. Fill in `Heroku_Email`, `Heroku_Api_Key`, and `Heroku_App_Name` in the first form and run it — it creates the app for you.
+   3. Fill in `BOT_TOKEN`, `TELEGRAM_API`, `TELEGRAM_HASH`, `OWNER_ID`, `DATABASE_URL` (and any optional values) in the second form and run it.
+   4. Run the last cell to push the code — Heroku builds the Docker image from `heroku.yml` and starts the bot.
+
+   You can also deploy directly with the Heroku button, which reads the same required variables from [`app.json`](app.json):
+
+   [![Deploy](https://www.herokucdn.com/deploy/button.svg)](https://heroku.com/deploy?template=https://github.com/SilentDemonSD/WZML-X)
+</details>
+
+<details>
    <summary>Deployment Notes</summary>
 
    1. If you use qBittorrent, tune `AsyncIOThreadsCount` to your machine size.

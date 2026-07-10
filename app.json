@@ -1,0 +1,40 @@
+{
+  "name": "WZML-X",
+  "description": "Telegram mirroring and leeching platform with a container-based runtime, a lightweight web UI, and a configurable transfer pipeline.",
+  "keywords": ["python", "telegram", "bot", "mirror", "leech", "wzml-x"],
+  "repository": "https://github.com/SilentDemonSD/WZML-X",
+  "logo": "https://raw.githubusercontent.com/SilentDemonSD/WZML-X/main/docs/WZML-X.png",
+  "stack": "container",
+  "env": {
+    "BOT_TOKEN": {
+      "description": "Get this from @BotFather",
+      "value": ""
+    },
+    "TELEGRAM_API": {
+      "description": "Get this from https://my.telegram.org",
+      "value": ""
+    },
+    "TELEGRAM_HASH": {
+      "description": "Get this from https://my.telegram.org",
+      "value": ""
+    },
+    "OWNER_ID": {
+      "description": "Your Telegram user ID",
+      "value": ""
+    },
+    "DATABASE_URL": {
+      "description": "MongoDB connection string",
+      "value": ""
+    },
+    "GDRIVE_ID": {
+      "description": "Google Drive folder ID to upload to (optional)",
+      "value": "",
+      "required": false
+    }
+  },
+  "formation": {
+    "web": {
+      "quantity": 1
+    }
+  }
+}
